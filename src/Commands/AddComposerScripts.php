@@ -49,7 +49,7 @@ final class AddComposerScripts extends Command
 
         File::put(
             $path,
-            json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES).PHP_EOL
+            json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL
         );
 
         $this->info('composer.json updated successfully.');
@@ -63,7 +63,7 @@ final class AddComposerScripts extends Command
     private function scriptsToAdd(): array
     {
         /** @var array<string, array<int, string>|string> $scripts */
-        $scripts = require __DIR__.'/../../stubs/composer-scripts.php';
+        $scripts = require __DIR__ . '/../../stubs/composer-scripts.php';
 
         if (! File::exists(base_path('package.json'))) {
             return $scripts;

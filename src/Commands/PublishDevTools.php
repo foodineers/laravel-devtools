@@ -28,7 +28,7 @@ final class PublishDevTools extends Command
     public function handle(): int
     {
         $projectRoot = base_path();
-        $stubsPath = __DIR__.'/../../stubs';
+        $stubsPath = __DIR__ . '/../../stubs';
 
         if (! File::isDirectory($stubsPath)) {
             $this->error('Unable to locate package stubs directory.');
@@ -39,8 +39,8 @@ final class PublishDevTools extends Command
         $stubsPath = realpath($stubsPath);
 
         foreach ($this->files as $source => $destination) {
-            $sourcePath = $stubsPath.DIRECTORY_SEPARATOR.$source;
-            $destinationPath = $projectRoot.DIRECTORY_SEPARATOR.str_replace('/', DIRECTORY_SEPARATOR, $destination);
+            $sourcePath = $stubsPath . DIRECTORY_SEPARATOR . $source;
+            $destinationPath = $projectRoot . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $destination);
 
             if (File::exists($destinationPath)) {
                 if ($this->option('force')) {
