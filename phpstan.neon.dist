@@ -1,7 +1,7 @@
 parameters:
-    level: 5
+    level: max
     paths:
         - src
-    tmpDir: build/phpstan
+    tmpDir: .build/phpstan
     checkOctaneCompatibility: true
     checkModelProperties: true
