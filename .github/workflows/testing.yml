@@ -40,9 +40,7 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Prepare testing cache directory
-        run: |
-            mkdir -p build/phpstan
-            mkdir -p /tmp/rector
+        run: mkdir -p build/phpstan
 
       - name: PHPStan Cache
         uses: actions/cache@v6

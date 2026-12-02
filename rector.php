@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Pest\Rector\Set\PestSetList;
-use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Set\LaravelSetList;
@@ -28,10 +27,7 @@ return RectorConfig::configure()
     )
     ->withCodeQualityLevel(50)
     ->withComposerBased(laravel: true)
-    ->withCache(
-        cacheDirectory: '/.build/rector',
-        cacheClass: FileCacheStorage::class,
-    )
+    ->withCache(cacheDirectory: __DIR__ . '/.build/rector')
     ->withPaths([
         __DIR__ . '/src',
         __DIR__ . '/tests',
