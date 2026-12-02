@@ -25,6 +25,7 @@ _ide_helper_models.php
 /.vscode
 
 # Misc
+/.agents/skills/
 phpunit.xml
 phpstan.neon
 testbench.yaml
