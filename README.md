@@ -14,17 +14,10 @@ composer require foodineers/laravel-devtools --dev
 php artisan devtools:install
 ```
 
-That publishes the standard configs and adds the Composer scripts. Useful flags:
+That publishes the standard configs. Useful flags:
 
-- `--force` — overwrite existing config files and scripts
+- `--force` — overwrite existing config files
 - `--ask` — confirm before overwriting each config file
-
-You can still run the steps separately:
-
-```bash
-php artisan publish:devtools
-php artisan devtools:composer-scripts
-```
 
 ## What you get
 
@@ -51,19 +44,13 @@ php artisan devtools:composer-scripts
 | `phpunit.xml` | `phpunit.xml` |
 | `github-workflow.yml` | `.github/workflows/tests.yml` |
 
-Composer scripts are PHP-only by default. If the app has a `package.json`, `lint`, `test:lint`, and `dep:bump` also include the matching npm steps.
-
 ## Daily commands
 
 ```bash
-composer test          # type-coverage + unit + arch + lint + types
-composer lint          # rector + pint (+ npm lint when present)
-composer test:unit
-composer test:arch
-composer test:types
-composer test:lint
-./vendor/bin/pint
-./vendor/bin/pest
+vendor/bin/pint --parallel
+vendor/bin/rector
+vendor/bin/pest
+vendor/bin/phpstan
 ```
 
 ## Changelog

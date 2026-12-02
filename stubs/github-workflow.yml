@@ -44,16 +44,20 @@ jobs:
           mkdir -p storage/framework/cache/rector
 
       - name: Test Lint
-        run: composer test:lint
+        run: |
+          vendor/bin/pint --parallel --test
+          vendor/bin/rector --dry-run
 
       - name: Test Types
-        run: composer test:types
+        run: vendor/bin/phpstan
 
       - name: Test Type-Coverage
-        run: composer test:type-coverage
+        run: vendor/bin/pest --type-coverage --min=100
 
       - name: Test Unit
-        run: composer test:unit
+        env:
+          XDEBUG_MODE: coverage
+        run: vendor/bin/pest --coverage --exactly=100.0
 
       - name: Test Arch
-        run: composer test:arch
+        run: vendor/bin/pest tests/ArchTest.php

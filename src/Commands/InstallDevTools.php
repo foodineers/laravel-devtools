@@ -8,27 +8,15 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Description('Install Foodineers Laravel standard configs and Composer scripts')]
-#[Signature('devtools:install {--force : Overwrite existing files and scripts without asking} {--ask : Ask before overwriting config files}')]
+#[Description('Install Foodineers Laravel standard configs')]
+#[Signature('devtools:install {--force : Overwrite existing files without asking} {--ask : Ask before overwriting config files}')]
 final class InstallDevTools extends Command
 {
     public function handle(): int
     {
-        $publishOptions = array_filter([
+        return $this->call('publish:devtools', array_filter([
             '--force' => (bool) $this->option('force'),
             '--ask' => (bool) $this->option('ask'),
-        ]);
-
-        $publishStatus = $this->call('publish:devtools', $publishOptions);
-
-        if ($publishStatus !== self::SUCCESS) {
-            return $publishStatus;
-        }
-
-        $scriptsOptions = array_filter([
-            '--force' => (bool) $this->option('force'),
-        ]);
-
-        return $this->call('devtools:composer-scripts', $scriptsOptions);
+        ]));
     }
 }

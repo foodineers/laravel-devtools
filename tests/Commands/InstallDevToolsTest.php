@@ -10,11 +10,6 @@ beforeEach(function (): void {
     $this->tmpBase = storage_path('framework/testing/tmp-' . uniqid('', true));
     File::ensureDirectoryExists($this->tmpBase);
     app()->setBasePath($this->tmpBase);
-
-    File::put($this->tmpBase . '/composer.json', json_encode([
-        'name' => 'test/test',
-        'scripts' => [],
-    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL);
 });
 
 afterEach(function (): void {
@@ -32,13 +27,9 @@ it('stops when publishing fails', function (): void {
     artisan('devtools:install')
         ->expectsOutput('Unable to locate package stubs directory.')
         ->assertFailed();
-
-    $composer = json_decode(File::get($this->tmpBase . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-
-    expect($composer['scripts'] ?? [])->toBe([]);
 });
 
-it('publishes configs and adds composer scripts', function (): void {
+it('publishes configs', function (): void {
     artisan('devtools:install')
         ->assertSuccessful();
 
@@ -48,41 +39,13 @@ it('publishes configs and adds composer scripts', function (): void {
         ->and(File::exists($this->tmpBase . '/tests/Pest.php'))->toBeTrue()
         ->and(File::exists($this->tmpBase . '/phpunit.xml'))->toBeTrue()
         ->and(File::exists($this->tmpBase . '/.github/workflows/tests.yml'))->toBeTrue();
-
-    $composer = json_decode(File::get($this->tmpBase . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-
-    expect($composer['scripts'])->toHaveKeys([
-        'dep:bump',
-        'lint',
-        'test:type-coverage',
-        'test:lint',
-        'pest',
-        'test:unit',
-        'test:arch',
-        'test:types',
-        'test',
-    ]);
 });
 
-it('respects --force for both configs and scripts', function (): void {
+it('respects --force', function (): void {
     File::put($this->tmpBase . '/pint.json', 'old');
-
-    $composer = json_decode(File::get($this->tmpBase . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-    $composer['scripts']['lint'] = ['echo "old"'];
-    File::put(
-        $this->tmpBase . '/composer.json',
-        json_encode($composer, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES) . PHP_EOL
-    );
 
     artisan('devtools:install --force')
         ->assertSuccessful();
 
     expect(File::get($this->tmpBase . '/pint.json'))->not->toBe('old');
-
-    $composer = json_decode(File::get($this->tmpBase . '/composer.json'), true, flags: JSON_THROW_ON_ERROR);
-
-    expect($composer['scripts']['lint'])->toBe([
-        'rector',
-        'pint --parallel',
-    ]);
 });

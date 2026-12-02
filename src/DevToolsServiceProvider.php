@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Foodineers\DevTools;
 
-use Foodineers\DevTools\Commands\AddComposerScripts;
 use Foodineers\DevTools\Commands\InstallDevTools;
 use Foodineers\DevTools\Commands\PublishDevTools;
 use Override;
@@ -26,7 +25,6 @@ final class DevToolsServiceProvider extends PackageServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
-                AddComposerScripts::class,
                 InstallDevTools::class,
                 PublishDevTools::class,
             ]);
