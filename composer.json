@@ -27,7 +27,6 @@
         "laravel/pail": "^1.2",
         "laravel/pao": "^1.1",
         "laravel/pint": "^1.32",
-        "laravel/vet": "^0.2.1",
         "llm/skills": "^1.9",
         "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.9.4",
@@ -90,7 +89,6 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
-            "laravel/vet": true,
             "llm/skills": true,
             "pestphp/pest-plugin": true,
             "phpstan/extension-installer": true
