@@ -1,15 +1,16 @@
 {
-    "name": "foodieneers/laravel-devtools",
-    "description": "Laravel package for dev tools ",
+    "name": "foodineers/laravel-devtools",
+    "description": "Foodineers company-standard Laravel development toolkit (Pest, Pint, PHPStan, Rector, and related tooling).",
     "keywords": [
-        "Foodieneers",
+        "Foodineers",
         "dev",
         "laravel",
-        "laravel-devtools"
+        "laravel-devtools",
+        "toolkit"
     ],
-    "homepage": "https://github.com/foodieneers/laravel-devtools",
+    "homepage": "https://github.com/foodineers/laravel-devtools",
     "license": "MIT",
-    "type": "package",
+    "type": "library",
     "authors": [
         {
             "name": "Azzarip",
@@ -19,36 +20,45 @@
     ],
     "require": {
         "php": "^8.5",
+        "fakerphp/faker": "^1.24",
         "illuminate/contracts": "^11.0||^12.0||^13.0",
         "larastan/larastan": "^3.10.0",
         "laravel/boost": "^2.4.8",
-        "laravel/pint": "^1.29.1",
+        "laravel/pail": "^1.2",
+        "laravel/pao": "^1.1",
+        "laravel/pint": "^1.32",
+        "llm/skills": "^1.9",
+        "mockery/mockery": "^1.6",
         "nunomaduro/collision": "^8.9.4",
-        "pestphp/pest": "^4.7.0",
-        "pestphp/pest-plugin-arch": "^4.0.2",
-        "pestphp/pest-plugin-browser": "^4.3.1",
-        "pestphp/pest-plugin-laravel": "^4.1",
-        "pestphp/pest-plugin-type-coverage": "^4.0.4",
+        "nunomaduro/mock-final-classes": "^1.2",
+        "pestphp/pest": "^5.2",
+        "pestphp/pest-plugin-agent": "^5.0",
+        "pestphp/pest-plugin-arch": "^5.0",
+        "pestphp/pest-plugin-browser": "^5.0",
+        "pestphp/pest-plugin-evals": "^5.0",
+        "pestphp/pest-plugin-laravel": "^5.0",
+        "pestphp/pest-plugin-phpstan": "^5.0",
+        "pestphp/pest-plugin-rector": "^5.0",
+        "pestphp/pest-plugin-type-coverage": "^5.0",
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan-deprecation-rules": "^2.0.4",
         "phpstan/phpstan-phpunit": "^2.0.16",
         "rector/rector": "^2.4.5",
+        "roave/security-advisories": "dev-latest",
         "spatie/laravel-package-tools": "^1.93",
-        "laravel/pao": "^1.0"
+        "spatie/laravel-ray": "^1.43.9"
     },
     "require-dev": {
-        "orchestra/testbench": "^11.1.0",
-        "spatie/laravel-ray": "^1.43.9"
+        "orchestra/testbench": "^11.1.0"
     },
     "autoload": {
         "psr-4": {
-            "Foodieneers\\DevTools\\": "src/",
-            "Foodieneers\\DevTools\\Database\\Factories\\": "database/factories/"
+            "Foodineers\\DevTools\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Foodieneers\\DevTools\\Tests\\": "tests/",
+            "Foodineers\\DevTools\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/"
         }
     },
@@ -56,17 +66,20 @@
         "post-autoload-dump": "@composer run prepare",
         "prepare": "@php vendor/bin/testbench package:discover --ansi",
         "lint": [
-            "rector",
-            "pint --parallel"
+            "rector --ansi",
+            "pint --parallel --ansi"
         ],
         "test:type-coverage": "pest --type-coverage --min=100",
         "test:lint": [
-            "pint --parallel --test",
-            "rector --dry-run"
+            "pint --parallel --test --ansi",
+            "rector --dry-run --ansi"
         ],
-        "test:unit": "pest --parallel --coverage --exactly=100.0",
+        "test:unit": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -d xdebug.mode=coverage vendor/bin/pest --coverage --exactly=100.0 --no-tia"
+        ],
         "pest": "pest --profile",
-        "test:types": "phpstan",
+        "test:types": "phpstan --ansi",
         "test": [
             "@test:type-coverage",
             "@test:unit",
@@ -77,19 +90,19 @@
     "config": {
         "sort-packages": true,
         "allow-plugins": {
+            "llm/skills": true,
             "pestphp/pest-plugin": true,
             "phpstan/extension-installer": true
         }
     },
     "extra": {
-        "class": "Foodieneers\\DevTools\\ComposerPlugin",
         "laravel": {
             "providers": [
-                "Foodieneers\\DevTools\\DevToolsServiceProvider"
-            ],
-            "aliases": {
-                "DevTools": "Foodieneers\\DevTools\\Facades\\DevTools"
-            }
+                "Foodineers\\DevTools\\DevToolsServiceProvider"
+            ]
+        },
+        "skills": {
+            "discover": true
         }
     },
     "minimum-stability": "dev",

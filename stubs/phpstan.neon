@@ -1,5 +1,4 @@
 parameters:
-
     paths:
         - app
         - bootstrap/app.php
@@ -7,7 +6,11 @@ parameters:
         - database
         - public
         - routes
+        - tests
 
     level: 5
 
-    tmpDir: /storage/tmp/phpstan
+    tmpDir: storage/framework/cache/phpstan
+
+    checkOctaneCompatibility: true
+    checkModelProperties: true

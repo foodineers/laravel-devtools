@@ -1,41 +1,56 @@
-# Laravel package for dev tools
+# Laravel DevTools
 
-All the php tooling and laravel tooling for handling applicatios development.
+Foodineers company-standard Laravel development toolkit. One `--dev` dependency that wires Pest, Pint, PHPStan/Larastan, Rector, and related tooling into every app the same way.
+
+## Requirements
+
+- PHP 8.5+
+- Laravel 11, 12, or 13
 
 ## Installation
 
-You can install the package via composer:
-
 ```bash
-composer require foodieneers/laravel-devtools --dev
+composer require foodineers/laravel-devtools --dev
+php artisan devtools:install
 ```
 
-You can publish all the tooling configs as:
+That publishes the standard configs. Useful flags:
+
+- `--force` — overwrite existing config files
+- `--ask` — confirm before overwriting each config file
+
+## What you get
+
+| Tool | Role |
+| --- | --- |
+| Pest (+ Laravel, Arch, Type Coverage, Browser, Agent, Evals, PHPStan, Rector plugins) | Testing |
+| Laravel Pint | Code style |
+| Larastan / PHPStan | Static analysis |
+| Rector (+ Laravel & Pest sets) | Automated refactors |
+| Collision | Pretty CLI errors |
+| Laravel Boost | AI-assisted Laravel development |
+| Laravel Pao | Laravel PAO tooling |
+| Spatie Ray | Local debugging |
+| llm/skills | Shared LLM skills |
+
+## Published files
+
+| Source stub | Destination |
+| --- | --- |
+| `pint.json` | `pint.json` |
+| `phpstan.neon` | `phpstan.neon` |
+| `rector.php` | `rector.php` |
+| `Pest.php` | `tests/Pest.php` |
+| `phpunit.xml` | `phpunit.xml` |
+| `github-workflow.yml` | `.github/workflows/tests.yml` |
+
+## Daily commands
 
 ```bash
-php artisan publish:devtools
-```
-
-With the flag `--force` it will overwrite all existing files.
-
-With the flag `--ask` it will overwrite depending on the answer of the user.
-
-## Instructions
-
-### Laravel Pint
-
-```bash
-./vendor/bin/pint
-```
-
-```bash
-./vendor/bin/peck
-```
-
-## Testing
-
-```bash
-composer test
+vendor/bin/pint --parallel
+vendor/bin/rector
+vendor/bin/pest
+vendor/bin/phpstan
 ```
 
 ## Changelog

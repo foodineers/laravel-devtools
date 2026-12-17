@@ -2,16 +2,15 @@
 
 declare(strict_types=1);
 
-use Rector\Caching\ValueObject\Storage\FileCacheStorage;
+use Pest\Rector\Set\PestSetList;
 use Rector\Config\RectorConfig;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Set\LaravelSetList;
-use RectorLaravel\Set\LaravelSetProvider;
 
 return RectorConfig::configure()
     ->withPhpVersion(PhpVersion::PHP_85)
-    ->withSetProviders(LaravelSetProvider::class)
     ->withSets([
+        PestSetList::CODING_STYLE,
         LaravelSetList::LARAVEL_ARRAYACCESS_TO_METHOD_CALL,
         LaravelSetList::LARAVEL_ARRAY_STR_FUNCTION_TO_STATIC_CALL,
         LaravelSetList::LARAVEL_CODE_QUALITY,
@@ -26,14 +25,22 @@ return RectorConfig::configure()
     ->withImportNames(
         removeUnusedImports: true,
     )
+    ->withCodeQualityLevel(50)
     ->withComposerBased(laravel: true)
+<<<<<<< HEAD
     ->withCache(
         cacheDirectory: __DIR__ . '/.build/rector',
         cacheClass: FileCacheStorage::class,
     )
+=======
+    ->withCache(cacheDirectory: __DIR__ . '/.build/rector')
+>>>>>>> 9f791ef44596530752b2038e50b4a19bd8369952
     ->withPaths([
-        __DIR__.'/src',
-        __DIR__.'/tests',
+        __DIR__ . '/src',
+        __DIR__ . '/tests',
     ])
+<<<<<<< HEAD
     ->withCodeQuality(50)
+=======
+>>>>>>> 9f791ef44596530752b2038e50b4a19bd8369952
     ->withPhpSets();

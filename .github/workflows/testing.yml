@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -29,7 +29,7 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> $GITHUB_OUTPUT
 
       - name: Composer Cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
@@ -40,26 +40,24 @@ jobs:
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Prepare testing cache directory
-        run: |
-            mkdir -p storage/tmp/phpstan
-            mkdir -p storage/tmp/rector
+        run: mkdir -p build/phpstan
 
       - name: PHPStan Cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
-          path: storage/tmp/phpstan
+          path: build/phpstan
           key: ${{ runner.os }}-phpstan-${{ hashFiles('**/composer.lock', '**/phpstan.neon*') }}
           restore-keys: |
             ${{ runner.os }}-phpstan-
-
-      - name: Test Lint
-        run: composer test:lint
-
-      - name: Test Types
-        run: composer test:types
 
       - name: Test Type-Coverage
         run: composer test:type-coverage
 
       - name: Test Unit
         run: composer test:unit
+
+      - name: Test Lint
+        run: composer test:lint
+
+      - name: Test Types
+        run: composer test:types

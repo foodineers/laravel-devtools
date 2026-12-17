@@ -2,17 +2,8 @@
 composer.lock
 /vendor
 
-# Frontend Assets
-/node_modules
-
-# Logs
-npm-debug.log
-yarn-error.log
-
 # Caches
-.phpunit.cache
-.phpunit.result.cache
-/build
+.build
 
 # IDE Helper
 _ide_helper.php
@@ -25,8 +16,7 @@ _ide_helper_models.php
 /.vscode
 /.build
 # Misc
-phpunit.xml
-phpstan.neon
+/.agents/skills/
 testbench.yaml
 /docs
 /coverage

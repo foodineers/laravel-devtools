@@ -2,15 +2,17 @@
 
 declare(strict_types=1);
 
-namespace Foodieneers\DevTools;
+namespace Foodineers\DevTools;
 
-use Foodieneers\DevTools\Commands\AddComposerScripts;
-use Foodieneers\DevTools\Commands\PublishDevTools;
+use Foodineers\DevTools\Commands\InstallDevTools;
+use Foodineers\DevTools\Commands\PublishDevTools;
+use Override;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
 final class DevToolsServiceProvider extends PackageServiceProvider
 {
+    #[Override]
     public $app;
 
     public function configurePackage(Package $package): void
@@ -23,7 +25,7 @@ final class DevToolsServiceProvider extends PackageServiceProvider
     {
         if ($this->app->runningInConsole()) {
             $this->commands([
-                AddComposerScripts::class,
+                InstallDevTools::class,
                 PublishDevTools::class,
             ]);
         }
