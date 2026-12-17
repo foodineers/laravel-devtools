@@ -6,15 +6,11 @@ namespace Foodineers\DevTools;
 
 use Foodineers\DevTools\Commands\InstallDevTools;
 use Foodineers\DevTools\Commands\PublishDevTools;
-use Override;
 use Spatie\LaravelPackageTools\Package;
 use Spatie\LaravelPackageTools\PackageServiceProvider;
 
 final class DevToolsServiceProvider extends PackageServiceProvider
 {
-    #[Override]
-    public $app;
-
     public function configurePackage(Package $package): void
     {
         $package
