@@ -43,7 +43,7 @@
         "phpstan/extension-installer": "^1.4.3",
         "phpstan/phpstan-deprecation-rules": "^2.0.4",
         "phpstan/phpstan-phpunit": "^2.0.16",
-        "rector/rector": "^2.4.5",
+        "rector/rector": "^2.9.5",
         "roave/security-advisories": "dev-latest",
         "spatie/laravel-package-tools": "^1.93",
         "spatie/laravel-ray": "^1.43.9"
