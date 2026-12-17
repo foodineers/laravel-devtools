@@ -27,20 +27,9 @@ return RectorConfig::configure()
     )
     ->withCodeQualityLevel(50)
     ->withComposerBased(laravel: true)
-<<<<<<< HEAD
-    ->withCache(
-        cacheDirectory: __DIR__ . '/.build/rector',
-        cacheClass: FileCacheStorage::class,
-    )
-=======
     ->withCache(cacheDirectory: __DIR__ . '/.build/rector')
->>>>>>> 9f791ef44596530752b2038e50b4a19bd8369952
     ->withPaths([
         __DIR__ . '/src',
         __DIR__ . '/tests',
     ])
-<<<<<<< HEAD
-    ->withCodeQuality(50)
-=======
->>>>>>> 9f791ef44596530752b2038e50b4a19bd8369952
     ->withPhpSets();
