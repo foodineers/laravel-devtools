@@ -23,7 +23,7 @@ _ide_helper_models.php
 /.idea
 /.fleet
 /.vscode
-
+/.build
 # Misc
 phpunit.xml
 phpstan.neon

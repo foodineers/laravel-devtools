@@ -4,12 +4,6 @@ declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
 use Rector\Config\RectorConfig;
-use Rector\DeadCode\Rector\ClassMethod\RemoveUnusedPrivateMethodRector;
-use Rector\Php70\Rector\StaticCall\StaticCallOnNonStaticToInstanceCallRector;
-use Rector\Php83\Rector\ClassMethod\AddOverrideAttributeToOverriddenMethodsRector;
-use Rector\Privatization\Rector\ClassMethod\PrivatizeFinalClassMethodRector;
-use Rector\Privatization\Rector\Property\PrivatizeFinalClassPropertyRector;
-use Rector\TypeDeclaration\Rector\Closure\AddClosureVoidReturnTypeWhereNoReturnRector;
 use Rector\ValueObject\PhpVersion;
 use RectorLaravel\Set\LaravelSetList;
 use RectorLaravel\Set\LaravelSetProvider;
@@ -34,30 +28,12 @@ return RectorConfig::configure()
     )
     ->withComposerBased(laravel: true)
     ->withCache(
-        cacheDirectory: '/tmp/rector',
+        cacheDirectory: __DIR__ . '/.build/rector',
         cacheClass: FileCacheStorage::class,
     )
     ->withPaths([
         __DIR__.'/src',
         __DIR__.'/tests',
     ])
-    ->withSkip([
-        StaticCallOnNonStaticToInstanceCallRector::class,
-        RemoveUnusedPrivateMethodRector::class,
-        PrivatizeFinalClassMethodRector::class,
-        PrivatizeFinalClassPropertyRector::class => [
-            __DIR__.'/src/Models/*',
-        ],
-        AddOverrideAttributeToOverriddenMethodsRector::class,
-        AddClosureVoidReturnTypeWhereNoReturnRector::class => [
-            __DIR__.'/tests',
-        ],
-    ])
-    ->withPreparedSets(
-        deadCode: true,
-        codeQuality: true,
-        typeDeclarations: true,
-        privatization: true,
-        earlyReturn: true,
-    )
+    ->withCodeQuality(50)
     ->withPhpSets();
