@@ -2,7 +2,11 @@
 
 All notable changes to `laravel-devtools` will be documented in this file.
 
-<<<<<<< HEAD
+\<\<\<\<\<\<\< HEAD
+
+## v1.7.0 - 2026-12-17
+
+**Full Changelog**: https://github.com/foodineers/laravel-devtools/compare/v1.6.0...v1.7.0
 
 ## v1.6 - 2026-08-23
 
@@ -48,7 +52,7 @@ Moved namespace to Foodineers
 Pest v5
 
 > > > > > > > 50c5b4c200e211ced42ff8cb9cfa1ff9c2aea150
-
+> > > > > > >
 ## v1.3.0 - 2026-07-12
 
 Added llm/skills
@@ -67,8 +71,8 @@ Pao in correct dependency
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot[bot] in https://github.com/foodineers/laravel-devtools/pull/9
-* Update orchestra/testbench requirement from ^10.9.0||^9.0.0 to ^11.1.0 by @dependabot[bot] in https://github.com/foodineers/laravel-devtools/pull/8
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/foodineers/laravel-devtools/pull/9
+* Update orchestra/testbench requirement from ^10.9.0||^9.0.0 to ^11.1.0 by @dependabot\[bot\] in https://github.com/foodineers/laravel-devtools/pull/8
 
 Added pao
 **Full Changelog**: https://github.com/foodineers/laravel-devtools/compare/v1.2.0...v1.2.1
