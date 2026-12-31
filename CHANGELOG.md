@@ -4,6 +4,12 @@ All notable changes to `laravel-devtools` will be documented in this file.
 
 \<\<\<\<\<\<\< HEAD
 
+## v1.8.0 - 2026-12-31
+
+Removed roave security advisories
+
+**Full Changelog**: https://github.com/foodineers/laravel-devtools/compare/v1.7.1...v1.8.0
+
 ## v1.7.1 - 2026-12-17
 
 **Full Changelog**: https://github.com/foodineers/laravel-devtools/compare/v1.7.0...v1.7.1
